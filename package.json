@@ -12,6 +12,7 @@
   "type": "module",
   "dependencies": {
     "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
     "nodemon": "^3.1.11"
   }
 }

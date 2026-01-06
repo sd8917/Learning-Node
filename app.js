@@ -1,28 +1,50 @@
 import express from 'express';
-import cluster from 'cluster'
-import os from 'os';
+import { publishOrderCreated } from './producer.js';
 const app = express();
 
-// console.log("cluster ", cluster.isPrimary);
-// console.log("os ", os.cpus().length)
+app.get("/order", async (req, res) => {
+    const order = {
+        id: crypto.randomUUID(),
+        userId: 39040,
+        amount: 30
+    };
 
-app.get("/", (req, res) => {
+     // Save order to DB (sync)
+    // await Order.create(order);
+
+    // Publish event (async)
+    await publishOrderCreated(order)
+
+
+    return res.json({
+        sucess: true,
+        message: `Order  created for orderId: ${order.id}`,
+    })
+})
+
+app.get("/analytics", (req, res) => {
+
+
     return res.json({
         sucess: true,
         message: "Fetched successs",
-        data: `Response from ${process.pid}`
+        data: anytics
+    })
+})
+
+app.get("/email", (req, res) => {
+
+    return res.json({
+        sucess: true,
+        message: "Fetched successs",
+        data: emails,
     })
 })
 
 const PORT = 8080;
 
-// if (cluster.isPrimary) {
-//     for (let i = 0; i <  os.cpus().length; i++){
-//         cluster.fork();
-//     }
-// }
-// else {
-    app.listen(PORT, () => {
-        console.log("App is runnin on port ", PORT, " Process id ", process.pid);
-    })
-// }
+
+app.listen(PORT, () => {
+    console.log("App is runnin on port ", PORT, " Process id ", process.pid);
+})
+

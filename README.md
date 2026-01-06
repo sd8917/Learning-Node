@@ -1,67 +1,44 @@
-## Cluster
+## Kafka 
+- Async processing
+- High throughput
+- Decoupling service
+- Gauranteed delivery
+- Retry and replay
 
-Why use Cluster with Express?
+Golden 
+= API should publish events , not do heavy work.
 
-Express runs on one event loop
 
-One event loop = one CPU core
 
-Cluster allows multiple Express servers (workers)
-
-Each worker:
-
-has its own event loop
-
-has its own memory
-
-runs on different CPU cores
-
-```
-
-                ┌────────────┐
-                │  MASTER    │
-                │  Process   │
-                └─────┬──────┘
-                      │ fork()
-        ┌─────────────┼─────────────┐
-        │             │             │
-   ┌────▼────┐   ┌────▼────┐   ┌────▼────┐
-   │ Worker1 │   │ Worker2 │   │ Worker3 │
-   └────┬────┘   └────┬────┘   └────┬────┘
-        │             │             │
-        └────── HTTP Server (Same Port)
+## Real worlks
+📌 Order Placed → Email + Analytics + Inventory
 
 
 ```
-
-5️⃣ How Load Balancing Works
-
-- Default (Round-Robin – Linux & macOS)
-
-Request1 → Worker1
-Request2 → Worker2
-Request3 → Worker3
-Request4 → Worker1
-
-## Zooming in nodejs working
+Client → Order API
+        ↓
+     Kafka Topic: order.created
+        ↓
+  ┌───────────────┬─────────────────┬─────────────────┐
+  │ Email Service │ Analytics Service│ Inventory Service│
+  └───────────────┴─────────────────┴─────────────────┘
 
 ```
 
-┌──────────────────────────────┐
-│        Node.js Process       │
-│                              │
-│  ┌───────────┐               │
-│  │ Call Stack│               │
-│  └───────────┘               │
-│         │                    │
-│  ┌───────────┐               │
-│  │ Event Loop│  (libuv)      │
-│  └───────────┘               │
-│         │                    │
-│  ┌───────────┐               │
-│  │ JS Heap   │               │
-│  └───────────┘               │
-│                              │
-└──────────────────────────────┘
+
+Each consumer:
+
+- Independent
+- Scalable
+- Retryable
+- Fault-tolerant
+
+
+## Installation
 
 ```
+npm install kafkajs
+
+```
+
+
