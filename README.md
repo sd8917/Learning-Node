@@ -71,3 +71,13 @@ Worker Thread
 
 
 ```
+
+## Flow 
+
+- Client hits /heavy
+
+- Main thread creates a worker
+- Worker runs heavy CPU task
+- Worker sends result via postMessage
+- Main thread receives it and responds
+- Event loop stays free 🟢
