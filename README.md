@@ -1,67 +1,73 @@
-## Cluster
+## Nodejs performance 
+- Add api rate limiting
+- Cluster module for increasing the throughput
+- Worker or message browker to cpu heavy task
+- For notification use kakfa sns
+- Upload file in chunk
+- Clinic to understanf the meory usase or any issue in heaps
+- compression for compress, browser by default decompress it back.d
+- Caching - ead-through / write-through
+- Database optimization like indexing, undrstand read heavy , sharding etc for db, Reuse DB connections
+- Async & background procesisng using kafka, sns etc.
+-  API Gateway / Reverse Proxy
+- NGINX / Envoy
+- HTTP -> HTTPS
+Request buffering
+- Logging
+- versioniing of api
 
-Why use Cluster with Express?
 
-Express runs on one event loop
 
-One event loop = one CPU core
+## Nodejs security checks 
+- x-POWERRD-BY 
+```
+app.disable('x-powered-by');
+```
+- HELMET
+- VIRUS SCAN WHEN UPLOAD FILES.(ClamAV)
+- RATE LIMIT
+- AUTHENTICATION AND AUTHORIZATIN
+- ENV MANAGEMENT USING .ENV, OR AWS PARAMETER STORE
+- INPUT VALIDATION AND PROPER CHECKS, EXPRESS-VALIDATOR
+- CORS POLICY
+- USE HTTPS
+- ependency & Supply Chain Security (Commonly Missed), NPM AUDIT
+- REMOVE UNUSE PACKAGE.
+- Logging , error & ubf keajage, do not expose to production.
+- Versioning 
+-OWASP Top 10
 
-Cluster allows multiple Express servers (workers)
 
-Each worker:
 
-has its own event loop
+## Nodejs heepstorage , api failure , retry machism
 
-has its own memory
 
-runs on different CPU cores
+
+## Worker thread 
+
+Worker Threads in Node.js are used to offload CPU-intensive tasks from the main event loop to separate threads, enabling true parallel execution without blocking incoming requests. They are ideal for compute-heavy workloads like image processing or crypto, and should be used with a worker pool in production.
+
+Typical tasks:
+
+- Image processing
+- Video transcoding
+- PDF generation
+- Sending emails
+- Webhooks
+- Data aggregation
+
+### Worker patterns in Nodejs
 
 ```
 
-                ┌────────────┐
-                │  MASTER    │
-                │  Process   │
-                └─────┬──────┘
-                      │ fork()
-        ┌─────────────┼─────────────┐
-        │             │             │
-   ┌────▼────┐   ┌────▼────┐   ┌────▼────┐
-   │ Worker1 │   │ Worker2 │   │ Worker3 │
-   └────┬────┘   └────┬────┘   └────┬────┘
-        │             │             │
-        └────── HTTP Server (Same Port)
+Express API
+   │
+   ├── HTTP Request
+   ├── Offload CPU work
+   ▼
+Worker Thread
+   │
+   └── Send result back
 
-
-```
-
-5️⃣ How Load Balancing Works
-
-- Default (Round-Robin – Linux & macOS)
-
-Request1 → Worker1
-Request2 → Worker2
-Request3 → Worker3
-Request4 → Worker1
-
-## Zooming in nodejs working
-
-```
-
-┌──────────────────────────────┐
-│        Node.js Process       │
-│                              │
-│  ┌───────────┐               │
-│  │ Call Stack│               │
-│  └───────────┘               │
-│         │                    │
-│  ┌───────────┐               │
-│  │ Event Loop│  (libuv)      │
-│  └───────────┘               │
-│         │                    │
-│  ┌───────────┐               │
-│  │ JS Heap   │               │
-│  └───────────┘               │
-│                              │
-└──────────────────────────────┘
 
 ```
